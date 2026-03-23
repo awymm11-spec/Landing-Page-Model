@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mabrouk Launch - عرض الخدمة الاحترافية</title>
+    <style>
+        /* ألوان فخمة تدي ثقة (كحلي وذهبي) */
+        :root { --primary: #1a237e; --accent: #ffd700; --text: #333; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: var(--bg); color: var(--text); scroll-behavior: smooth; }
+        
+        /* 1. قسم البداية (Hero Section) - جذب الانتباه */
+        .hero { background: linear-gradient(135deg, var(--primary) 0%, #0d47a1 100%); color: white; padding: 100px 20px; text-align: center; }
+        .hero h1 { font-size: 36px; margin-bottom: 10px; line-height: 1.3; }
+        .hero p { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+        .btn-main { background: var(--accent); color: var(--primary); padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 18px; transition: 0.3s; display: inline-block; }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* 2. قسم العينة المجانية (الطُعم) - التطبيق الفعلي لقاعدة "هات وخد" */
+        .free-gift { background: white; padding: 50px 20px; text-align: center; border-bottom: 2px solid #eee; }
+        .free-gift h2 { color: var(--primary); margin-bottom: 10px; }
+        .gift-icon { font-size: 50px; margin-bottom: 15px; }
+        .btn-free { background: none; border: 2px solid var(--primary); color: var(--primary); padding: 10px 25px; border-radius: 50px; cursor: pointer; font-weight: bold; }
+
+        /* 3. قسم المميزات (Value) - بناء القيمة قبل السعر */
+        .features { padding: 80px 20px; max-width: 1000px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .feat-card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid var(--primary); }
+        .feat-icon { font-size: 40px; color: var(--accent); margin-bottom: 15px; }
+
+        /* 4. قسم التسعير (الخلاصة) - تطبيق قاعدة الـ 3 باقات وكلمة "استثمار" */
+        .pricing { background: var(--primary); color: white; padding: 80px 20px; text-align: center; }
+        .pricing-grid { max-width: 1000px; margin: 50px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; align-items: start; }
+        .price-card { background: white; color: var(--text); padding: 40px; border-radius: 20px; position: relative; overflow: hidden; }
+        .price-card.featured { border: 4px solid var(--accent); transform: scale(1.05); }
+        .badget { position: absolute; top: 15px; right: -30px; background: var(--accent); color: var(--primary); padding: 5px 40px; transform: rotate(45deg); font-weight: bold; font-size: 12px; }
+        .price-card h3 { color: var(--primary); margin-top: 0; }
+        .price-amount { font-size: 32px; font-weight: bold; margin: 20px 0; color: var(--primary); }
+        .price-amount span { font-size: 16px; color: #777; font-weight: normal; }
+        .price-list { list-style: none; padding: 0; margin: 0 0 30px 0; text-align: right; }
+        .price-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .price-list li::before { content: '✓'; color: var(--accent); font-weight: bold; }
+        .btn-price { width: 100%; padding: 15px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .price-card.featured .btn-price { background: var(--accent); color: var(--primary); }
+        .price-card:not(.featured) .btn-price { background: var(--primary); color: white; }
+
+        /* موبايل */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .price-card.featured { transform: scale(1); margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <h1>لا تبيع مجرد خدمة،<br>امنحهم النتائج وراحة البال!</h1>
+        <p>اكتشف كيف تحول زوار موقعك لمشترين حقيقيين باستخدام استراتيجية التسعير الذكي، بدلاً من خسارتهم عند أول مواجهة للسعر.</p>
+        <a href="#pricing" class="btn-main">اكتشف باقات الاستثمار</a>
+    </div>
+</header>
+
+<section class="free-gift">
+    <div class="gift-icon">🎁</div>
+    <h2>ابتدئ بهدية مجانية</h2>
+    <p style="max-width: 500px; margin: 0 auto 20px;">احصل فوراً على كتيب "أسرار التسعير النفسي" (نسخة PDF مجانية) وابدأ بتطبيق أول خطوة لبناء الثقة مع عميلك.</p>
+    <button class="btn-free" onclick="alert('✅ سيتم تحميل الكتيب الآن...')">تحميل الكتيب المجاني</button>
+</section>
+
+<section class="features">
+    <div class="feat-card">
+        <div class="feat-icon">💡</div>
+        <h3>استراتيجية محكمة</h3>
+        <p>نصمم لك رحلة عميل ذكية تبدأ بالهدية وتنتهي بالشراء، مما يزيل حاجز الخوف من السعر.</p>
+    </div>
+    <div class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <h3>تسعير ذكي</h3>
+        <p>نطبق قواعد علم النفس في عرض الأسعار (الـ 3 باقات وقاعدة الـ 9) لزيادة المبيعات.</p>
+    </div>
+    <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>نتائج ملموسة</h3>
+        <p>هدفنا النهائي هو زيادة "معدل التحويل" (Conversion Rate) وتحويل الزوار لعملاء دائمين.</p>
+    </div>
+</section>
+
+<section id="pricing" class="pricing">
+    <h2>استثمارك في هذه الخدمة</h2>
+    <p style="max-width: 600px; margin: 0 auto 50px;">اختر الباقة التي تناسب ميزانيتك لنبدأ في تحويل مشروعك لأداة فعالة لجذب العملاء.</p>
+    
+    <div class="pricing-grid">
+        <div class="price-card">
+            <h3>الباقة الاقتصادية</h3>
+            <p style="font-size:14px; color:#777">لتجربة فكرة التسعير الذكي</p>
+            <div class="price-amount">99 <span>ر.س / مرة واحدة</span></div>
+            <ul class="price-list">
+                <li>استشارة تسعير (30 دقيقة)</li>
+                <li>كتيب أسرار التسعير الكامل</li>
+                <li>تعديل 3 جمل تسويقية</li>
+            </ul>
+            <button class="btn-price">ابدأ الآن</button>
+        </div>
+
+        <div class="price-card featured">
+            <div class="badget">الأكثر طلباً</div>
+            <h3>الباقة الاحترافية</h3>
+            <p style="font-size:14px; color:#777">لتحويل حقيقي في البيع</p>
+            <div class="price-amount">299 <span>ر.س / مرة واحدة</span></div>
+            <ul class="price-list">
+                <li>استشارة تسعير (60 دقيقة)</li>
+                <li>**تصميم صفحة هبوط احترافية**</li>
+                <li>إعداد الـ 3 باقات</li>
+                <li>**ربط بوابة دفع إلكترونية**</li>
+                <li>دعم فني (شهر واحد)</li>
+            </ul>
+            <button class="btn-price">اخترت الاحترافية</button>
+        </div>
+
+        <div class="price-card">
+            <h3>باقة الـ VIP</h3>
+            <p style="font-size:14px; color:#777">لإدارة تسويقية كاملة</p>
+            <div class="price-amount">999 <span>ر.س / شهرياً</span></div>
+            <ul class="price-list">
+                <li>كل مميزات الباقة الاحترافية</li>
+                <li>إدارة حملات إعلانية (Mabrouk Launch)</li>
+                <li>تحليل منافسين</li>
+                <li>تقرير أداء أسبوعي</li>
+                <li>دعم فني VIP</li>
+            </ul>
+            <button class="btn-price">تواصل معنا</button>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
